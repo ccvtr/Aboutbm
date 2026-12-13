@@ -1,0 +1,1722 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101115">
+<title>about ibam.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101115;
+    --paper: #1b1d23;
+    --ink: #eee9e1;
+    --red: #a83e43;
+    --gold: #d6ad55;
+    --muted: #aaa2a0;
+    --line: #ffffff24;
+    --display: 'Anton', sans-serif;
+    --body: 'Space Grotesk', sans-serif;
+    --mono: 'DM Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* LOADING */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #090a0e;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    transition: .6s;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-star {
+    font-size: 55px;
+    color: var(--gold);
+    animation: spin 3s linear infinite;
+}
+
+.loader h1 {
+    font: 35px var(--display);
+    margin: 20px 0;
+}
+
+.loader p {
+    font: 10px var(--mono);
+    color: var(--muted);
+}
+
+.loading-line {
+    width: 250px;
+    height: 5px;
+    background: #333;
+    margin: 20px auto;
+}
+
+.loading-progress {
+    height: 100%;
+    background: var(--red);
+    animation: loading 1.5s forwards;
+}
+
+@keyframes loading {
+    to { width: 100%; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101115;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font: 30px var(--display);
+}
+
+.logo span {
+    color: var(--red);
+    font-size: 13px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font: 10px var(--mono);
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-status {
+    font: 10px var(--mono);
+    color: #8fc49b;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    padding: 30px 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%, #33232a, transparent 35%),
+        #101115;
+}
+
+.hero-top,
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font: 10px var(--mono);
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    padding: 70px 4%;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font: 11px var(--mono);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font: clamp(75px, 13vw, 170px)/.85 var(--display);
+    letter-spacing: -3px;
+}
+
+.hero h1 span,
+.about-text h2 span,
+.music-heading h2 span,
+.gaming-text h2 span,
+.dpib-heading h2 span,
+.footer h2 span {
+    color: var(--red);
+}
+
+.hero-description {
+    max-width: 430px;
+    line-height: 1.7;
+    margin: 30px 0;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--red);
+    padding: 16px 22px;
+    font: 11px var(--mono);
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: var(--gold);
+    color: #111;
+    transform: translateY(-4px);
+}
+
+.hero-sticker {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background: #28242a;
+    border: 1px solid #76514e;
+    box-shadow: 8px 8px 0 #050609;
+    display: grid;
+    place-items: center;
+    transform: rotate(12deg);
+    flex-shrink: 0;
+}
+
+.sticker-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.sticker-inner span {
+    font: 40px var(--display);
+}
+
+.sticker-inner small {
+    font: 10px var(--mono);
+    color: var(--gold);
+}
+
+.floating-star {
+    position: absolute;
+    color: var(--red);
+    font-size: 35px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.star-one { top: 10%; right: 30%; }
+.star-two { bottom: 10%; right: 12%; }
+.star-three { top: 20%; left: 48%; color: var(--gold); }
+
+@keyframes float {
+    50% { transform: translateY(-18px) rotate(18deg); }
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: var(--red);
+    color: white;
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 18px var(--display);
+}
+
+.marquee-track {
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* GENERAL SECTION */
+
+.section {
+    padding: 100px 8%;
+}
+
+.section-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font: 10px var(--mono);
+    margin-bottom: 60px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #14151a;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.about-text h2,
+.music-heading h2,
+.gaming-text h2,
+.dpib-heading h2 {
+    font: clamp(60px, 8vw, 105px)/.9 var(--display);
+}
+
+.about-description {
+    line-height: 1.8;
+    margin: 25px 0;
+    max-width: 500px;
+}
+
+.info-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 500px;
+    border-top: 1px solid var(--line);
+}
+
+.info-box div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 5px 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.info-box span {
+    font: 10px var(--mono);
+    color: var(--muted);
+}
+
+.info-box strong {
+    font-size: 13px;
+}
+
+/* PHOTO COLLAGE */
+
+.photo-collage {
+    min-height: 490px;
+    position: relative;
+}
+
+.photo {
+    position: absolute;
+    width: 55%;
+    padding: 10px 10px 35px;
+    background: #24252b;
+    box-shadow: 0 10px 28px #0008;
+    transition: .3s;
+}
+
+.photo img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: #303139;
+}
+
+.photo span {
+    display: block;
+    text-align: center;
+    font: 9px var(--mono);
+    margin-top: 12px;
+}
+
+.photo-one {
+    top: 0;
+    left: 5%;
+    transform: rotate(-8deg);
+}
+
+.photo-two {
+    top: 100px;
+    right: 0;
+    transform: rotate(7deg);
+}
+
+.photo-three {
+    bottom: 0;
+    left: 18%;
+    transform: rotate(-3deg);
+}
+
+.photo:hover {
+    z-index: 4;
+    transform: rotate(0) scale(1.05);
+}
+
+.photo-stamp {
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #17181c;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font: 20px/.95 var(--display);
+    transform: rotate(12deg);
+    z-index: 5;
+}
+
+/* MUSIC */
+
+.music-section {
+    background: #090a0e;
+}
+
+.music-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.music-heading > p {
+    max-width: 330px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.music-heading h2 span {
+    color: var(--gold);
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.band-card {
+    background: #1b1d23;
+    border: 1px solid #ffffff12;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.band-card:hover {
+    transform: translateY(-8px);
+}
+
+.band-image {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    background: #292b32;
+}
+
+.band-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.band-card:hover img {
+    transform: scale(1.08);
+}
+
+.image-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: #111;
+    padding: 6px 9px;
+    font: 10px var(--mono);
+}
+
+.band-info {
+    padding: 20px;
+}
+
+.band-info > span {
+    color: var(--gold);
+    font: 9px var(--mono);
+}
+
+.band-info h3 {
+    font: 29px var(--display);
+    margin: 10px 0;
+}
+
+.band-info p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.music-note {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.music-note span {
+    color: var(--gold);
+    font-size: 38px;
+}
+
+.music-note p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* GAMING */
+
+.gaming-section {
+    background: #191a20;
+}
+
+.gaming-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 7%;
+    align-items: center;
+}
+
+.gaming-text > p:not(.eyebrow) {
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.gaming-text h2 span {
+    color: var(--gold);
+}
+
+.gaming-quote {
+    border-left: 4px solid var(--red);
+    padding: 10px 0 10px 18px;
+    font: 24px var(--display);
+}
+
+.gaming-quote span {
+    display: block;
+    font: 10px var(--mono);
+    margin-top: 7px;
+    color: var(--muted);
+}
+
+.ml-card {
+    background: #22242b;
+    border: 1px solid #ffffff18;
+    box-shadow: 10px 10px 0 #08090c;
+    transform: rotate(1deg);
+}
+
+.ml-image {
+    height: 260px;
+    overflow: hidden;
+}
+
+.ml-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ml-card-content {
+    padding: 25px;
+}
+
+.ml-top {
+    display: flex;
+    justify-content: space-between;
+    font: 10px var(--mono);
+    color: var(--muted);
+}
+
+.ml-top span:last-child {
+    color: #8fc49b;
+}
+
+.ml-card h3 {
+    font: 35px var(--display);
+    margin: 20px 0 2px;
+}
+
+.ml-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.ml-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 25px;
+}
+
+.ml-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+}
+
+.ml-stats span {
+    color: var(--muted);
+    font: 10px var(--mono);
+}
+
+.ml-stats strong {
+    font-size: 14px;
+}
+
+.ml-warning {
+    background: #87383b;
+    padding: 12px;
+    text-align: center;
+    font: 10px var(--mono);
+    margin-top: 12px;
+}
+
+/* DPIB */
+
+.dpib-section {
+    background: #14161c;
+}
+
+.dpib-heading {
+    max-width: 900px;
+}
+
+.dpib-heading h2 {
+    font-size: clamp(48px, 7vw, 92px);
+}
+
+.dpib-heading h2 span {
+    color: var(--gold);
+}
+
+.dpib-heading > p:last-child {
+    max-width: 440px;
+    line-height: 1.7;
+    margin: 25px 0 45px;
+}
+
+.blueprint {
+    background-color: #172e38;
+    background-image:
+        linear-gradient(#ffffff0d 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+    background-size: 25px 25px;
+    color: #e7f0e9;
+    padding: 25px;
+    min-height: 340px;
+}
+
+.blueprint-top,
+.blueprint-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font: 10px var(--mono);
+    color: #b9d0d2;
+}
+
+.blueprint-center {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.blueprint-icon {
+    font-size: 42px;
+    color: var(--gold);
+}
+
+.blueprint-center h3 {
+    font: clamp(35px, 6vw, 65px) var(--display);
+    margin: 10px 0;
+}
+
+.blueprint-center p {
+    font-size: 13px;
+    color: #c1d4d5;
+}
+
+.teacher-quote {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: 1px solid #b9d0d2;
+    font: 17px var(--mono);
+}
+
+.blueprint-bottom {
+    border-top: 1px solid #ffffff45;
+    padding-top: 15px;
+}
+
+.dpib-jokes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.joke-card {
+    padding: 25px;
+    background: #202229;
+    border: 1px solid #ffffff1a;
+}
+
+.joke-card > span {
+    color: var(--red);
+    font: 10px var(--mono);
+}
+
+.joke-card h3 {
+    font: 26px var(--display);
+    margin: 15px 0 8px;
+}
+
+.joke-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d4cec7;
+}
+
+.architecture-deco {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 65px;
+    font: 20px var(--display);
+    color: #77747a;
+}
+
+/* RANDOM ROAST */
+
+.roast-section {
+    background: #792f35;
+    color: white;
+    text-align: center;
+    padding: 100px 7%;
+}
+
+.roast-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.roast-section h2 {
+    font: clamp(48px, 8vw, 92px)/.95 var(--display);
+    margin-bottom: 22px;
+}
+
+.roast-intro {
+    font-size: 14px;
+    color: #ffe2d9;
+}
+
+.roast-display {
+    background: #202229;
+    border: 1px solid #ffffff24;
+    color: var(--ink);
+    padding: 25px;
+    margin: 30px auto 20px;
+    max-width: 600px;
+    min-height: 80px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.roast-section button {
+    background: var(--gold);
+    color: #17181c;
+    border: 2px solid #17181c;
+    padding: 16px 25px;
+    font: 12px var(--mono);
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #17181c;
+    transition: .2s;
+}
+
+.roast-section button:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #17181c;
+}
+
+.roast-disclaimer {
+    font: 10px var(--mono);
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #090a0e;
+    padding: 35px 8% 25px;
+}
+
+.footer-top,
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font: 10px var(--mono);
+}
+
+.footer h2 {
+    font: clamp(65px, 11vw, 130px)/.85 var(--display);
+    margin: 80px 0 25px;
+}
+
+.footer > p {
+    max-width: 500px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 75px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.footer-bottom a {
+    color: var(--gold);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-sticker {
+        width: 140px;
+        height: 140px;
+    }
+
+    .about-grid {
+        gap: 5%;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: auto;
+        min-height: 68px;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .nav-status {
+        font-size: 8px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 22px 5%;
+    }
+
+    .hero-top,
+    .hero-bottom {
+        font-size: 8px;
+    }
+
+    .hero-content {
+        padding: 70px 0;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 17vw, 100px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+        max-width: 300px;
+    }
+
+    .hero-sticker {
+        position: absolute;
+        right: 2px;
+        bottom: 15px;
+        width: 110px;
+        height: 110px;
+    }
+
+    .sticker-inner span {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .section-label {
+        font-size: 8px;
+        margin-bottom: 40px;
+    }
+
+    .about-grid,
+    .gaming-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text h2,
+    .music-heading h2,
+    .gaming-text h2 {
+        font-size: 72px;
+    }
+
+    /* Foto dibuat lurus dan rapi di layar HP */
+    .photo-collage {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        min-height: 0;
+        margin-top: 28px;
+        padding: 0 2px 12px;
+    }
+
+    .photo {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 10px 10px 16px;
+        transform: none !important;
+        border-radius: 2px;
+    }
+
+    .photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .photo span {
+        margin-top: 10px;
+        font-size: 10px;
+    }
+
+    .photo-stamp {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 82px;
+        height: 82px;
+        margin: 2px auto 0;
+        transform: none;
+        font-size: 17px;
+    }
+
+    .music-heading {
+        display: block;
+    }
+
+    .music-heading > p {
+        margin-top: 25px;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .band-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .band-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .band-info {
+        padding: 13px;
+    }
+
+    .band-info h3 {
+        font-size: 23px;
+    }
+
+    .band-info p {
+        font-size: 11px;
+    }
+
+    .ml-card {
+        margin: 15px 5px;
+        transform: none;
+    }
+
+    .ml-image {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .ml-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .dpib-heading h2 {
+        font-size: clamp(43px, 12vw, 66px);
+    }
+
+    .blueprint {
+        padding: 15px;
+    }
+
+    .blueprint-top,
+    .blueprint-bottom {
+        font-size: 7px;
+    }
+
+    .teacher-quote {
+        font-size: 12px;
+    }
+
+    .dpib-jokes {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-deco {
+        font-size: 13px;
+    }
+
+    .roast-section {
+        padding: 75px 5%;
+    }
+
+    .footer {
+        padding: 30px 5% 22px;
+    }
+
+    .footer h2 {
+        margin: 65px 0 22px;
+    }
+
+    .footer > p {
+        margin-bottom: 55px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div class="loader" id="loader">
+    <div>
+        <div class="loader-star">✳</div>
+        <h1>LOADING...</h1>
+        <div class="loading-line">
+            <div class="loading-progress"></div>
+        </div>
+        <p>BENTAR, LAGI NYIAPIN HALAMAN INI.</p>
+    </div>
+</div>
+
+<nav class="navbar">
+    <a href="#" class="logo">IBAM<span>®</span></a>
+
+    <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#music">MUSIC</a>
+        <a href="#gaming">GAMING</a>
+        <a href="#dpib">DPIB</a>
+    </div>
+
+    <span class="nav-status">● ABOUT IBAM</span>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-top">
+        <span>A SMALL PAGE ABOUT IBAM</span>
+        <span>JUST FOR FUN</span>
+    </div>
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <p class="eyebrow">A LITTLE PAGE ABOUT ONE PARTICULAR PERSON</p>
+
+            <h1>
+                SO, THIS IS<br>
+                IBAM<span>.</span>
+            </h1>
+
+            <p class="hero-description">
+                Ada musik buat nemenin hari, game buat ngisi waktu, dan sekolah yang selalu punya cerita sendiri. Kurang lebih, begitu keseharian Ibam.
+            </p>
+
+            <a href="#about" class="main-button">
+                GET TO KNOW HIM
+            </a>
+        </div>
+
+        <div class="hero-sticker">
+            <div class="sticker-inner">
+                <span>JUST</span>
+                <small>IBAM</small>
+                <span>A BIT</span>
+                <small>RANDOM</small>
+            </div>
+        </div>
+
+        <div class="floating-star star-one">✳</div>
+        <div class="floating-star star-two">★</div>
+        <div class="floating-star star-three">♫</div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span>SCROLL DOWN TO KNOW MORE ↓</span>
+        <span>dibuat khusus buat Ibam.</span>
+    </div>
+
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="marquee-track">
+        MUSIC • GAMING • DPIB • DONGKER • THE PANTURAS • THE JEBLOGS •
+        MUSIC • GAMING • DPIB • DONGKER • THE PANTURAS • THE JEBLOGS •
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+
+    <div class="section-label">
+        <span>01 / ABOUT HIM</span>
+        <span>A FEW THINGS ABOUT IBAM</span>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-text">
+            <p class="eyebrow">A LITTLE INTRODUCTION</p>
+
+            <h2>GET TO KNOW<br><span>IBAM.</span></h2>
+
+            <p class="about-description">
+                Kalo lagi ngga sibuk sama urusan sekolah, biasanya ada musik atau game yang nemenin.
+            </p>
+
+            <div class="info-box">
+                <div>
+                    <span>NAME</span>
+                    <strong>Ibam</strong>
+                </div>
+
+                <div>
+                    <span>DEPARTMENT</span>
+                    <strong>DPIB</strong>
+                </div>
+
+                <div>
+                    <span>HOBBY</span>
+                    <strong>Music & Gaming</strong>
+                </div>
+
+                <div>
+                    <span>CURRENT STATUS</span>
+                    <strong>Just doing his thing</strong>
+                </div>
+
+                <div>
+                    <span>BIGGEST ENEMY</span>
+                   <strong>GAMTEK</strong>
+                   <strong>(kayanya)</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOTO PRIBADI -->
+        <div class="photo-collage">
+
+            <div class="photo photo-one">
+                <img src="foto 1.jpeg" alt="Foto pribadi 1">
+                <span>a random moment</span>
+            </div>
+
+            <div class="photo photo-two">
+                <img src="foto 2.jpeg" alt="Foto pribadi 2">
+                <span>a random moment</span>
+            </div>
+
+            <div class="photo photo-three">
+                <img src="foto 3.jpeg" alt="Foto pribadi 3">
+                <span>a random moment</span>
+            </div>
+
+            <div class="photo-stamp">THAT'S<br>IBAM</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+<section class="section music-section" id="music">
+
+    <div class="section-label">
+        <span>02 / MUSIC</span>
+        <span>A FEW FAVORITES</span>
+    </div>
+
+    <div class="music-heading">
+        <div>
+            <p class="eyebrow">WHAT'S ON HIS PLAYLIST</p>
+            <h2>MUSIC IS<br><span>THE MOOD.</span></h2>
+        </div>
+
+        <p>
+        Musik jadi salah satu hal yang sering nemenin hari-harinya(kayanya).
+        </p>
+    </div>
+
+    <div class="music-grid">
+
+        <article class="band-card">
+            <div class="band-image">
+                <img src="https://cdn.antaranews.com/cache/1200x800/2024/11/29/Foto-Profil-Band-Dongker.jpeg"
+                     alt="Dongker"
+                     onerror="this.src='https://placehold.co/700x500/27231e/f2eddf?text=DONGKER'">
+                <span class="image-number">01</span>
+            </div>
+
+            <div class="band-info">
+                <span>ON THE PLAYLIST</span>
+                <h3>DONGKER</h3>
+                <p>Salah satu band yang masuk playlist Ibam.</p>
+            </div>
+        </article>
+
+        <article class="band-card">
+            <div class="band-image">
+                <img src="https://i.scdn.co/image/ab6761610000e5eb733dd3c509762665ea199b4f"
+                     alt="Rumah Sakit"
+                     onerror="this.src='https://placehold.co/700x500/27231e/f2eddf?text=RUMAH+SAKIT'">
+                <span class="image-number">02</span>
+            </div>
+
+            <div class="band-info">
+                <span>ALSO ON THE LIST</span>
+                <h3>RUMAH SAKIT</h3>
+                <p>Masuk juga ke daftar band favoritnya</p>
+            </div>
+        </article>
+
+        <article class="band-card">
+            <div class="band-image">
+                <img src="https://hypeabis.id/assets/content/The_Panturas_Press_L6_202507101804271752145467.jpg"
+                     alt="The Panturas"
+                     onerror="this.src='https://placehold.co/700x500/27231e/f2eddf?text=THE+PANTURAS'">
+                <span class="image-number">03</span>
+            </div>
+
+            <div class="band-info">
+                <span>ANOTHER FAVORITE</span>
+                <h3>THE PANTURAS</h3>
+                <p>Band lain yang nggak ketinggalan di playlist.</p>
+            </div>
+        </article>
+
+        <article class="band-card">
+            <div class="band-image">
+                <img src="https://i.scdn.co/image/ab6761610000e5eba1176a912b2b3adeeca22803"
+                     alt="The Jeblogs"
+                     onerror="this.src='https://placehold.co/700x500/27231e/f2eddf?text=THE+JEBLOGS'">
+                <span class="image-number">04</span>
+            </div>
+
+            <div class="band-info">
+                <span>ONE MORE FAVORITE</span>
+                <h3>THE JEBLOGS</h3>
+                <p>nama yang ikut diplaylist-nya.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="music-note">
+        <span>♫</span>
+        <p>
+         boleh lah playlistnya
+        </p>
+    </div>
+
+</section>
+
+<!-- GAMING -->
+<section class="section gaming-section" id="gaming">
+
+    <div class="section-label">
+        <span>03 / WHEN HE'S GAMING</span>
+        <span>ONE MORE MATCH, MAYBE?</span>
+    </div>
+
+    <div class="gaming-grid">
+
+        <div class="gaming-text">
+            <p class="eyebrow">WHEN IT COMES TO GAMES</p>
+
+            <h2>MOBILE<br><span>LEGENDS.</span></h2>
+
+            <p>
+                No day without ML
+            </p>
+
+            <div class="gaming-quote">
+                "Abis emel."
+                <span>Ibam, probably</span>
+            </div>
+        </div>
+
+        <div class="ml-card">
+
+            <div class="ml-image">
+                <img src="https://static2.pisapapeles.net/uploads/2025/11/Mobile_Legends_Bang_Bang_ML.jpg"
+                     alt="Mobile Legends"
+                     onerror="this.src='https://placehold.co/700x400/252522/f2eddf?text=MOBILE+LEGENDS'">
+            </div>
+
+            <div class="ml-card-content">
+
+                <div class="ml-top">
+                    <span>MOBILE LEGENDS PROFILE</span>
+                    <span>● MAYBE ONLINE</span>
+                </div>
+
+                <h3>MYTHICAL HONOR</h3>
+                <p class="ml-subtitle">katanya si ini ranknya.</p>
+
+                <div class="ml-stats">
+                    <div>
+                        <span>GAME TIME</span>
+                        <strong>A LOT</strong>
+                    </div>
+
+                    <div>
+                        <span>IRL MODE</span>
+                        <strong>LOADING</strong>
+                    </div>
+
+                    <div>
+                        <span>RANK</span>
+                        <strong>MYTHICAL HONOR</strong>
+                    </div>
+
+                    <div>
+                        <span>SCHOOL TASKS</span>
+                        <strong>COMING SOON</strong>
+                    </div>
+                </div>
+
+                <div class="ml-warning">
+                    NOTE: REPLY MAY BE DELAYED DURING A MATCH.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DPIB -->
+<section class="section dpib-section" id="dpib">
+
+    <div class="section-label">
+        <span>04 / SCHOOL LIFE</span>
+        <span>LIFE AS A DPIB STUDENT</span>
+    </div>
+
+    <div class="dpib-heading">
+        <p class="eyebrow">DESAIN PEMODELAN DAN INFORMASI BANGUNAN</p>
+
+        <h2>DPIB STUDENT.<br><span>ALWAYS LEARNING.</span></h2>
+
+        <p>
+        Mulai dari gambar teknik, ukuran, sampai tugas yang kadang butuh revisi lagi.
+        </p>
+    </div>
+
+    <div class="blueprint">
+
+        <div class="blueprint-top">
+            <span>DPIB STUDENT NOTES</span>
+            <span>REVISION: AS NEEDED</span>
+        </div>
+
+        <div class="blueprint-center">
+
+            <div class="blueprint-icon">⌖</div>
+
+            <h3>GAMTEK</h3>
+
+            <p>Semua terasa aman sampai ada kalimat:</p>
+
+            <div class="teacher-quote">
+                "Coba diperbaiki lagi."
+            </div>
+
+        </div>
+
+        <div class="blueprint-bottom">
+            <span>SCALE: CHECK AGAIN</span>
+            <span>PATIENCE: IN PROGRESS</span>
+            <span>DEADLINE: DON'T FORGET</span>
+        </div>
+
+    </div>
+
+    <div class="dpib-jokes">
+
+        <article class="joke-card">
+            <span>01</span>
+            <h3>THE DRAWING</h3>
+            <p>Kadang yang kelihatannya gampang justru butuh ketelitian lebih.</p>
+        </article>
+
+        <article class="joke-card">
+            <span>02</span>
+            <h3>THE REVISION</h3>
+            <p>Selesai satu bagian belum tentu selesai semuanya.</p>
+        </article>
+
+        <article class="joke-card">
+            <span>03</span>
+            <h3>THE DEADLINE</h3>
+            <p>Tugas tetep harus jalan, walaupun kadang ide datangnya belakangan.</p>
+        </article>
+
+    </div>
+
+    <div class="architecture-deco">
+        <span>DPIB</span>
+        <span>✳</span>
+        <span>DESIGN</span>
+        <span>✳</span>
+        <span>BUILD</span>
+    </div>
+
+</section>
+
+<!-- RANDOM SECTION -->
+<section class="roast-section">
+
+    <div class="roast-content">
+
+        <p class="eyebrow">05 / A LITTLE FUN SECTION</p>
+
+        <h2>GATAU MAU<br>ISI APA</h2>
+
+        <p class="roast-intro">
+        Isinya random 
+        </p>
+
+        <div class="roast-display" id="roastText">
+            Klik 
+        </div>
+
+        <button id="roastButton">
+            SHOW 
+        </button>
+
+        <p class="roast-disclaimer">
+            Just for fun.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-top">
+        <span>THAT'S A LITTLE ABOUT IBAM</span>
+        <span>A SMALL PERSONAL PROJECT</span>
+    </div>
+
+    <h2>KEEP BEING<br><span>YOURSELF.</span></h2>
+
+    <p>
+     dari musik yang didengerin, game yang dimainin, sampai kesehariannya di sekolah.Keep doing your thing, Ibam.
+    </p>
+
+    <div class="footer-bottom">
+        <span>made with good intentions.</span>
+        <a href="#">BACK TO TOP ↑</a>
+    </div>
+
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // LOADING
+    const loader = document.getElementById('loader');
+
+    setTimeout(() => {
+        loader.classList.add('hide');
+    }, 1400);
+
+
+    // RANDOM TEXT
+    const roasts = [
+        'maap yh ibam kalo isinya ga sesuai soalnya gue juga ga terlalu tau',
+        'gue buat ini karna mau nyoba ai gue doang yh gada maksut apaapa',
+        'sebenernya mau gue buatin web judol yang isisnya muka lu tpi gjdi ah mls',
+        'gue juga bingung sbnrnya mau isi apa tpi yg penting ke isi'
+        
+    ];
+
+    const roastButton = document.getElementById('roastButton');
+    const roastText = document.getElementById('roastText');
+
+    roastButton.addEventListener('click', () => {
+
+        let nextRoast = roasts[
+            Math.floor(Math.random() * roasts.length)
+        ];
+
+        if (roastText.textContent === nextRoast) {
+            nextRoast = roasts[
+                (roasts.indexOf(nextRoast) + 1) % roasts.length
+            ];
+        }
+
+        roastText.textContent = nextRoast;
+
+        roastText.animate(
+            [
+                { opacity: 0, transform: 'translateY(8px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 300 }
+        );
+    });
+
+
+    // SCROLL REVEAL
+    const revealItems = document.querySelectorAll(
+        '.section-label, .about-text, .photo-collage, .music-heading, .band-card, .music-note, .gaming-text, .ml-card, .dpib-heading, .blueprint, .joke-card, .roast-content'
+    );
+
+    revealItems.forEach(item => {
+        item.classList.add('reveal');
+    });
+
+    if ('IntersectionObserver' in window) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(item => {
+            observer.observe(item);
+        });
+
+    } else {
+
+        revealItems.forEach(item => {
+            item.classList.add('visible');
+        });
+
+    }
+
+
+    // STICKER ANIMATION
+    document.querySelectorAll(
+        '.hero-sticker, .photo-stamp, .floating-star'
+    ).forEach(sticker => {
+
+        sticker.style.cursor = 'pointer';
+
+        sticker.addEventListener('click', () => {
+
+            sticker.animate(
+                [
+                    { transform: 'scale(1)' },
+                    { transform: 'scale(1.18)' },
+                    { transform: 'scale(1)' }
+                ],
+                { duration: 350 }
+            );
+
+        });
+
+    });
+
+
+    // ACTIVE NAVBAR
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    if ('IntersectionObserver' in window) {
+
+        const navObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    navLinks.forEach(link => {
+
+                        link.classList.toggle(
+                            'active',
+                            link.getAttribute('href') === '#' + entry.target.id
+                        );
+
+                    });
+
+                }
+
+            });
+
+        }, {
+            rootMargin: '-35% 0px -55% 0px'
+        });
+
+        sections.forEach(section => {
+            navObserver.observe(section);
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>
